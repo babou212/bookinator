@@ -1,0 +1,35 @@
+[project]
+name = "bookinator"
+version = "0.1.0"
+description = "From-scratch ~100M GPT trained on PG-19."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "tokenizers>=0.20",
+    "datasets>=3.0",
+    "tqdm>=4.66",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "wandb>=0.18",
+]
+
+[project.scripts]
+bookinator = "bookinator.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bookinator"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

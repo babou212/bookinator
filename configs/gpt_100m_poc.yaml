@@ -1,0 +1,43 @@
+# PoC config: same 100M arch as gpt_100m.yaml, shorter run sized for ~5h
+# wall-clock on a single RTX 5070 Ti (16GB). Targets ~1.5B tokens, which is
+# ~75% of Chinchilla-optimal for 100M — undertrained but coherent enough
+# to demo story generation.
+model:
+  n_layer: 12
+  n_head: 12
+  n_embd: 768
+  block_size: 1024
+  vocab_size: 32768
+  dropout: 0.0
+  bias: false
+
+train:
+  data_dir: data
+  train_bin: data/train.bin
+  val_bin: data/val.bin
+  tokenizer_path: data/tokenizer.json
+
+  batch_size: 12
+  grad_accum_steps: 8
+
+  learning_rate: 6.0e-4
+  min_lr: 6.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+
+  warmup_steps: 1000
+  max_steps: 17000        # ~1.65B tokens at effective batch ~98k tokens/step
+
+  eval_interval: 500
+  eval_iters: 100         # halved from real run to save eval time
+  ckpt_interval: 2000
+  ckpt_dir: checkpoints
+  ckpt_keep: 2
+
+  device: cuda
+  dtype: bfloat16
+  compile: true
+  seed: 1337
+  log_interval: 20
